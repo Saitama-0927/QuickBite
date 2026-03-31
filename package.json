@@ -1,0 +1,22 @@
+{
+  "name": "mern-food-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "server",
+    "client",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm.cmd --prefix server run dev\" \"npm.cmd --prefix client run dev\" \"npm.cmd --prefix admin run dev\"",
+    "dev:server": "npm.cmd --prefix server run dev",
+    "dev:client": "npm.cmd --prefix client run dev",
+    "dev:admin": "npm.cmd --prefix admin run dev",
+    "build": "npm.cmd --prefix client run build && npm.cmd --prefix admin run build",
+    "seed": "npm.cmd --prefix server run seed",
+    "sync:catalog": "npm.cmd --prefix server run sync:catalog"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
